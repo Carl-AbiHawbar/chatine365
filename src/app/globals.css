@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --color-forest-950: #0a1209;
+  --color-forest-900: #111f0f;
+  --color-forest-800: #1a2e16;
+  --color-forest-700: #243d1f;
+  --color-forest-600: #3d6b32;
+  --color-limestone-100: #f5f2eb;
+  --color-limestone-200: #e8e2d4;
+  --color-limestone-300: #d4cbb8;
+  --color-cedar-400: #7cb342;
+  --color-cedar-500: #689f38;
+  --color-waterfall-400: #4fc3f7;
+  --color-waterfall-500: #29b6f6;
+  --color-bridge-400: #ffb74d;
+  --color-bridge-500: #ffa726;
+  --color-bridge-600: #f57c00;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-forest-950);
+    color: var(--color-limestone-100);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-bridge-500) 40%, transparent);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #ffd54f 0%, #ffb74d 40%, #ff8f00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-water {
+    background: linear-gradient(135deg, #81d4fa 0%, #4fc3f7 50%, #0288d1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, white 6%, transparent);
+    backdrop-filter: blur(20px);
+    border: 1px solid color-mix(in srgb, white 10%, transparent);
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+}
